@@ -693,7 +693,7 @@
       "default_line_thickness": 6.0,
       "default_text_size": 50.0,
       "field_names": [],
-      "hop_over_size_choice": 0,
+      "hop_over_size_choice": 2,
       "intersheets_ref_own_page": false,
       "intersheets_ref_prefix": "",
       "intersheets_ref_short": false,
@@ -726,7 +726,7 @@
         "uuid": "3be190bd-05f9-48d8-bc55-b258c143ee0c"
       }
     ],
-    "used_designators": "U1-2",
+    "used_designators": "U1-2,#PWR1,L1-2,C1-2,C5-6,Y1",
     "variants": []
   },
   "sheets": [

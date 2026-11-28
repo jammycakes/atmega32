@@ -1,8 +1,8 @@
-Design notes
-============
+# Design notes
 
 ATmega32u4 data sheet is here:
 https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf
+
 
 Organising the symbol
 ---------------------
@@ -14,6 +14,7 @@ in order to balance load across the IC.
 Power connections
 -----------------
   * Pin 14 and 34 are VCC. They go straight to the main power rail.
+  * Decoupling capacitors 100nF each.
   * Pins 15, 23, 35 and 43 are all GND.
   * UVCC connection depends on whether the device is powered from the USB port
     or its own separate power supply, and at what voltage. See section 21.3 of
@@ -68,4 +69,7 @@ Recommended components
     * 16MHz: https://www.digikey.co.uk/en/products/detail/abracon-llc/ABM3B-16-000MHZ-10-1-U-T/687817
   * Note these have pads underneath the device, so reflow soldering will
     probably be needed.
-* Load capacitors need to be 2x15pF C0G
+* Load capacitors need to be 2x15pF C0G.
+  * This needs to be computed from the crystal oscillator's datasheet and the
+    geometry of the traces. Keep the crystal and the load capacitors as close
+    to each other as possible. 
