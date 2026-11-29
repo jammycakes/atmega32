@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-design.md",
+                "file": "00-Design goals.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-design"
+              "title": "00-Design goals"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "01-design.md",
+                "file": "00-Design goals.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01-design.md",
+                "file": "00-Design goals.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "01-design.md",
+                "file": "00-Design goals.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,8 +190,11 @@
   },
   "active": "8e52a129ba33db97",
   "lastOpenFiles": [
-    "Untitled.base",
+    "Power options.md",
+    "00-Design goals.md",
+    "Possible pinout.md",
     "01-design.md",
+    "Untitled.base",
     "Untitled.canvas",
     "datasheets/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
     "datasheets",
