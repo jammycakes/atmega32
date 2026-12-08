@@ -11,3 +11,4 @@
 /breakout/*-backups/
 /breakout/fp-info-cache
 /breakout/.history/
+/breakout/_restore_backup*/*
