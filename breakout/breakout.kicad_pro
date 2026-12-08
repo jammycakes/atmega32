@@ -45,8 +45,8 @@
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
-        "silk_text_size_h": 1.0,
-        "silk_text_size_v": 1.0,
+        "silk_text_size_h": 0.8,
+        "silk_text_size_v": 0.8,
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
@@ -60,9 +60,9 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.2,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
+          "min_thickness": 0.2,
           "pad_connection": 1,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
@@ -76,17 +76,34 @@
           "width": 0.0
         },
         {
-          "gap": 0.25,
-          "via_gap": 0.25,
-          "width": 0.25
+          "gap": 0.2,
+          "via_gap": 0.2,
+          "width": 0.2
         },
         {
-          "gap": 0.5,
-          "via_gap": 0.5,
-          "width": 0.5
+          "gap": 0.4,
+          "via_gap": 0.4,
+          "width": 0.4
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|130865000|101950000|3b031236-d60e-44c4-9e8e-1d5a006c09a5|ec643ffd-7c9d-4791-ac01-ff587821790b",
+          "Intrinsic to Footprint"
+        ],
+        [
+          "hole_clearance|130865000|101950000|a224ba07-b0e7-4674-86b3-8c7a75574f04|ec643ffd-7c9d-4791-ac01-ff587821790b",
+          "Intrinsic to Footprint"
+        ],
+        [
+          "hole_clearance|130865000|108050000|035ec0e2-f7c2-4296-a046-e17e81d713dc|6bf8424b-2e07-4c39-93e1-770d3a703a2b",
+          "Intrinsic to Footprint"
+        ],
+        [
+          "hole_clearance|130865000|108050000|61aca67a-d025-4061-b38f-b472ef1b2b85|6bf8424b-2e07-4c39-93e1-770d3a703a2b",
+          "Intrinsic to Footprint"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -221,8 +238,9 @@
       ],
       "track_widths": [
         0.0,
-        0.25,
-        0.5
+        0.2,
+        0.3,
+        0.4
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -258,10 +276,6 @@
         {
           "diameter": 0.6,
           "drill": 0.3
-        },
-        {
-          "diameter": 0.8,
-          "drill": 0.4
         }
       ],
       "zones_allow_external_fillets": false
@@ -528,7 +542,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.25,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.25,
@@ -539,14 +553,14 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.25,
+        "track_width": 0.2,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
       },
       {
-        "clearance": 0.5,
+        "clearance": 0.2,
         "diff_pair_gap": 0.5,
         "diff_pair_width": 0.5,
         "microvia_diameter": 0.6,
@@ -555,10 +569,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.4,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4
+        "via_diameter": 0.6,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -581,7 +595,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "VCC"
+        "pattern": "*VCC"
       }
     ]
   },
@@ -589,7 +603,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "gerber/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
@@ -676,12 +690,24 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -726,7 +752,7 @@
         "uuid": "3be190bd-05f9-48d8-bc55-b258c143ee0c"
       }
     ],
-    "used_designators": "U1-2,#PWR1-3,L1-2,C1-6,Y1,R1,J1-2",
+    "used_designators": "U1-2,#PWR1-8,L1-2,C1-13,Y1,R1-8,J1-6,RV1-3,SW1-2",
     "variants": []
   },
   "sheets": [
