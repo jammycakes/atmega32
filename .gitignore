@@ -12,3 +12,7 @@
 /breakout/fp-info-cache
 /breakout/.history/
 /breakout/_restore_backup*/*
+
+# Build artifacts
+
+/output

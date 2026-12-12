@@ -1,0 +1,177 @@
+$ErrorActionPreference = "Stop"
+
+# Locate KiCad CLI, preferring the highest installed version if it is not on PATH.
+$kicadCommand = Get-Command kicad-cli -ErrorAction SilentlyContinue
+$kicadPath = if ($kicadCommand) { $kicadCommand.Source } else { $null }
+
+if (-not $kicadPath) {
+    $searchRoots = @(
+        ${env:ProgramFiles},
+        ${env:ProgramFiles(x86)}
+    ) | Where-Object { $_ } | Sort-Object -Unique
+
+    $candidates = foreach ($root in $searchRoots) {
+        $installRoot = Join-Path $root "KiCad"
+        if (Test-Path -LiteralPath $installRoot) {
+            Get-ChildItem -LiteralPath $installRoot -Directory | ForEach-Object {
+                $version = $null
+                if ([version]::TryParse($_.Name, [ref]$version)) {
+                    $candidatePath = Join-Path $_.FullName "bin\kicad-cli.exe"
+                    if (Test-Path -LiteralPath $candidatePath) {
+                        [pscustomobject]@{
+                            Version = $version
+                            Path    = $candidatePath
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    $kicadPath = $candidates |
+        Sort-Object Version -Descending |
+        Select-Object -First 1 -ExpandProperty Path
+}
+
+if (-not $kicadPath) {
+    throw "KiCad command line tool not found."
+}
+
+$projectDirectory = $PSScriptRoot
+$schematicPath = Join-Path $projectDirectory "breakout\breakout.kicad_sch"
+$boardPath = Join-Path $projectDirectory "breakout\breakout.kicad_pcb"
+$outputDirectory = Join-Path $projectDirectory "output"
+$gerberDirectory = Join-Path $outputDirectory "gerbers\jlcpcb"
+$bomPath = Join-Path $projectDirectory "bom.csv"
+
+New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
+Get-ChildItem -LiteralPath $outputDirectory -Force | Remove-Item -Recurse -Force
+New-Item -ItemType Directory -Path $gerberDirectory -Force | Out-Null
+
+function Invoke-KiCad {
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$Task,
+
+        [Parameter(Mandatory = $true)]
+        [string[]]$Arguments
+    )
+
+    & $script:kicadPath @Arguments
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) {
+        throw "$Task failed with exit code $exitCode."
+    }
+}
+
+function Invoke-RuleCheck {
+    param (
+        [Parameter(Mandatory = $true)]
+        [ValidateSet("erc", "drc")]
+        [string]$Name,
+
+        [Parameter(Mandatory = $true)]
+        [string]$InputPath
+    )
+
+    $reportPath = Join-Path $outputDirectory "$Name.rpt"
+    if (Test-Path -LiteralPath $reportPath) {
+        Remove-Item -LiteralPath $reportPath -Force
+    }
+
+    if ($Name -eq "erc") {
+        $command = @("sch", "erc")
+    }
+    else {
+        $command = @("pcb", "drc")
+    }
+
+    $arguments = $command + @(
+        "--output", $reportPath,
+        "--severity-error",
+        "--severity-warning",
+        "--exit-code-violations",
+        $InputPath
+    )
+    $commandOutput = & $script:kicadPath @arguments 2>&1
+    $exitCode = $LASTEXITCODE
+    if ($commandOutput) {
+        $commandOutput | Out-Host
+    }
+
+    if (-not (Test-Path -LiteralPath $reportPath)) {
+        if ($commandOutput) {
+            $commandOutput | Set-Content -LiteralPath $reportPath
+        }
+        else {
+            "KiCad $Name check exited with code $exitCode without creating a report." |
+                Set-Content -LiteralPath $reportPath
+        }
+        if ($exitCode -eq 0) {
+            $exitCode = 1
+        }
+    }
+
+    return $exitCode
+}
+
+$ercExitCode = Invoke-RuleCheck -Name "erc" -InputPath $schematicPath
+$drcExitCode = Invoke-RuleCheck -Name "drc" -InputPath $boardPath
+
+if ($ercExitCode -ne 0 -or $drcExitCode -ne 0) {
+    throw "ERC or DRC reported errors or warnings. Review '$outputDirectory\erc.rpt' and '$outputDirectory\drc.rpt'."
+}
+
+Invoke-KiCad -Task "BOM export" -Arguments @(
+    "sch", "export", "bom",
+    "--output", $bomPath,
+    $schematicPath
+)
+
+$boardContents = Get-Content -LiteralPath $boardPath -Raw
+$copperLayers = [regex]::Matches(
+    $boardContents,
+    '(?m)^\s*\(\d+ "((?:F|B|In\d+)\.Cu)" signal\)\s*$'
+) | ForEach-Object { $_.Groups[1].Value }
+
+if (-not $copperLayers) {
+    throw "No copper layers were found in '$boardPath'."
+}
+
+$gerberLayers = @($copperLayers) + @(
+    "F.Mask",
+    "B.Mask",
+    "F.Silkscreen",
+    "B.Silkscreen",
+    "F.Paste",
+    "B.Paste",
+    "Edge.Cuts"
+)
+
+Invoke-KiCad -Task "Gerber export" -Arguments @(
+    "pcb", "export", "gerbers",
+    "--output", $gerberDirectory,
+    "--layers", ($gerberLayers -join ","),
+    "--check-zones",
+    $boardPath
+)
+
+Invoke-KiCad -Task "Drill file export" -Arguments @(
+    "pcb", "export", "drill",
+    "--output", $gerberDirectory,
+    "--format", "excellon",
+    "--drill-origin", "absolute",
+    "--excellon-zeros-format", "decimal",
+    "--excellon-oval-format", "alternate",
+    "--excellon-units", "mm",
+    "--excellon-separate-th",
+    $boardPath
+)
+
+$gerberFiles = Get-ChildItem -LiteralPath $gerberDirectory -File
+if (-not $gerberFiles) {
+    throw "No Gerber or drill files were generated in '$gerberDirectory'."
+}
+
+$archivePath = Join-Path (Split-Path -Parent $gerberDirectory) "jlcpcb.zip"
+Compress-Archive -Path (Join-Path $gerberDirectory "*") -DestinationPath $archivePath -Force
