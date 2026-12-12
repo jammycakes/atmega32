@@ -307,7 +307,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "lib_symbol_mismatch|1854200|939800|6432149f-e273-4544-94a2-97841b772699|00000000-0000-0000-0000-000000000000|||",
+        "Footprint has been edited for improved clarity."
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -760,7 +765,7 @@
         "uuid": "3be190bd-05f9-48d8-bc55-b258c143ee0c"
       }
     ],
-    "used_designators": "U1-2,#PWR1-9,L1-2,C1-15,Y1,R1-9,J1-6,F1-2,RV1-3,SW1-2,D1-4,IC4,LED1",
+    "used_designators": "U1-2,#PWR1-9,L1-2,C1-15,Y1,#FLG1-6,R1-9,J1-6,F1-2,RV1-3,SW1-2,D1-4,IC4,LED1",
     "variants": []
   },
   "sheets": [
