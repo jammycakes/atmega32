@@ -63,7 +63,7 @@
           "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.2,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -89,19 +89,19 @@
       "drc_exclusions": [
         [
           "hole_clearance|130865000|101950000|3b031236-d60e-44c4-9e8e-1d5a006c09a5|ec643ffd-7c9d-4791-ac01-ff587821790b",
-          "Intrinsic to Footprint"
+          "Footprint artifact"
         ],
         [
           "hole_clearance|130865000|101950000|a224ba07-b0e7-4674-86b3-8c7a75574f04|ec643ffd-7c9d-4791-ac01-ff587821790b",
-          "Intrinsic to Footprint"
+          "Footprint artifact"
         ],
         [
           "hole_clearance|130865000|108050000|035ec0e2-f7c2-4296-a046-e17e81d713dc|6bf8424b-2e07-4c39-93e1-770d3a703a2b",
-          "Intrinsic to Footprint"
+          "Footprint artifact"
         ],
         [
           "hole_clearance|130865000|108050000|61aca67a-d025-4061-b38f-b472ef1b2b85|6bf8424b-2e07-4c39-93e1-770d3a703a2b",
-          "Intrinsic to Footprint"
+          "Footprint artifact"
         ]
       ],
       "meta": {
@@ -740,6 +740,14 @@
     "meta": {
       "version": 1
     },
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
@@ -752,7 +760,7 @@
         "uuid": "3be190bd-05f9-48d8-bc55-b258c143ee0c"
       }
     ],
-    "used_designators": "U1-2,#PWR1-8,L1-2,C1-13,Y1,R1-8,J1-6,RV1-3,SW1-2",
+    "used_designators": "U1-2,#PWR1-9,L1-2,C1-15,Y1,R1-9,J1-6,F1-2,RV1-3,SW1-2,D1-4,IC4,LED1",
     "variants": []
   },
   "sheets": [
