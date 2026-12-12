@@ -1,5 +1,52 @@
 $ErrorActionPreference = "Stop"
 
+$projectDirectory = $PSScriptRoot
+$versionPath = Join-Path $projectDirectory "VERSION"
+$projectFilePath = Join-Path $projectDirectory "breakout\breakout.kicad_pro"
+$schematicPath = Join-Path $projectDirectory "breakout\breakout.kicad_sch"
+$boardPath = Join-Path $projectDirectory "breakout\breakout.kicad_pcb"
+$outputDirectory = Join-Path $projectDirectory "output"
+$gerberDirectory = Join-Path $outputDirectory "gerbers\jlcpcb"
+$bomPath = Join-Path $projectDirectory "bom.csv"
+
+if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
+    throw "Version file not found: '$versionPath'."
+}
+if (-not (Test-Path -LiteralPath $projectFilePath -PathType Leaf)) {
+    throw "KiCad project file not found: '$projectFilePath'."
+}
+if (-not (Test-Path -LiteralPath $schematicPath -PathType Leaf)) {
+    throw "KiCad schematic file not found: '$schematicPath'."
+}
+
+$version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
+if ([string]::IsNullOrWhiteSpace($version)) {
+    throw "Version file '$versionPath' is empty."
+}
+
+try {
+    $project = Get-Content -LiteralPath $projectFilePath -Raw | ConvertFrom-Json
+}
+catch {
+    throw "Could not read KiCad project file '$projectFilePath': $($_.Exception.Message)"
+}
+
+$projectRevision = $project.board.ipc2581.sch_revision
+if ([string]::IsNullOrWhiteSpace($projectRevision)) {
+    throw "Schematic revision is missing from '$projectFilePath'."
+}
+
+$schematicContents = Get-Content -LiteralPath $schematicPath -Raw
+$revisionMatches = [regex]::Matches($schematicContents, '(?m)^\s*\(rev\s+"([^"]*)"\)\s*$')
+if ($revisionMatches.Count -ne 1 -or [string]::IsNullOrWhiteSpace($revisionMatches[0].Groups[1].Value)) {
+    throw "Expected exactly one non-empty title-block revision in '$schematicPath'."
+}
+$schematicRevision = $revisionMatches[0].Groups[1].Value
+
+if ($projectRevision -cne $version -or $schematicRevision -cne $version) {
+    throw "Revision mismatch: VERSION='$version', project='$projectRevision', schematic='$schematicRevision'."
+}
+
 # Locate KiCad CLI, preferring the highest installed version if it is not on PATH.
 $kicadCommand = Get-Command kicad-cli -ErrorAction SilentlyContinue
 $kicadPath = if ($kicadCommand) { $kicadCommand.Source } else { $null }
@@ -36,13 +83,6 @@ if (-not $kicadPath) {
 if (-not $kicadPath) {
     throw "KiCad command line tool not found."
 }
-
-$projectDirectory = $PSScriptRoot
-$schematicPath = Join-Path $projectDirectory "breakout\breakout.kicad_sch"
-$boardPath = Join-Path $projectDirectory "breakout\breakout.kicad_pcb"
-$outputDirectory = Join-Path $projectDirectory "output"
-$gerberDirectory = Join-Path $outputDirectory "gerbers\jlcpcb"
-$bomPath = Join-Path $projectDirectory "bom.csv"
 
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 Get-ChildItem -LiteralPath $outputDirectory -Force | Remove-Item -Recurse -Force
