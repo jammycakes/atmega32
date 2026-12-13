@@ -14,7 +14,7 @@
 "C13","10uF","Capacitor_SMD:C_1206_3216Metric","1",""
 "C14","1uF","Capacitor_SMD:C_0603_1608Metric","1",""
 "C15","1uF","Capacitor_SMD:C_0603_1608Metric","1",""
-"D1","DSS12U","Diode_SMD:D_SOD-123F","1",""
+"D1","DSS12U","Diode_SMD:D_SOD-123","1",""
 "D2","1N4148WS","Diode_SMD:D_SOD-323_HandSoldering","1",""
 "F1","0603L050YR","Fuse:Fuse_0603_1608Metric","1",""
 "IC1","ATmega32U4-A","Package_QFP:TQFP-44_10x10mm_P0.8mm","1",""

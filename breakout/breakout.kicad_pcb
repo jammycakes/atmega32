@@ -7167,12 +7167,12 @@
 			)
 		)
 	)
-	(footprint "Diode_SMD:D_SOD-123F"
+	(footprint "Diode_SMD:D_SOD-123"
 		(layer "F.Cu")
 		(uuid "a8068d72-9227-4396-bc3e-b9a274e0379f")
 		(at 170.3 100.4 90)
-		(descr "D_SOD-123F")
-		(tags "D_SOD-123F")
+		(descr "SOD-123")
+		(tags "SOD-123")
 		(property "Reference" "D1"
 			(at 0 0 180)
 			(layer "F.SilkS")
@@ -7265,7 +7265,7 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.21 -1)
+			(start -2.36 -1)
 			(end 1.65 -1)
 			(stroke
 				(width 0.12)
@@ -7275,8 +7275,8 @@
 			(uuid "c25843a6-59b2-4dea-846c-1aebe5bb3b0e")
 		)
 		(fp_line
-			(start -2.21 -1)
-			(end -2.21 1)
+			(start -2.36 -1)
+			(end -2.36 1)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -7285,7 +7285,7 @@
 			(uuid "db2d4bd1-10de-4d85-979e-7e1762b91cdc")
 		)
 		(fp_line
-			(start -2.21 1)
+			(start -2.36 1)
 			(end 1.65 1)
 			(stroke
 				(width 0.12)
@@ -7295,8 +7295,8 @@
 			(uuid "d45307da-9fd4-428d-a992-aafd62b2eab9")
 		)
 		(fp_line
-			(start 2.2 -1.15)
-			(end 2.2 1.15)
+			(start 2.35 -1.15)
+			(end 2.35 1.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7305,18 +7305,8 @@
 			(uuid "bf93581c-e422-48ca-a12c-47a9fdc164b6")
 		)
 		(fp_line
-			(start -2.2 -1.15)
-			(end 2.2 -1.15)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "6886a5b3-5b96-4f0b-a7e0-2a355bc45929")
-		)
-		(fp_line
-			(start -2.2 -1.15)
-			(end -2.2 1.15)
+			(start -2.35 -1.15)
+			(end 2.35 -1.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7325,8 +7315,18 @@
 			(uuid "def3e895-dc65-46f8-b5d2-9620a46afc44")
 		)
 		(fp_line
-			(start 2.2 1.15)
-			(end -2.2 1.15)
+			(start -2.35 -1.15)
+			(end -2.35 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "6886a5b3-5b96-4f0b-a7e0-2a355bc45929")
+		)
+		(fp_line
+			(start 2.35 1.15)
+			(end -2.35 1.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7445,7 +7445,7 @@
 			(uuid "53c493d0-a59a-4b60-9f06-33c00b0e54d5")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -0.127 -1.905 90)
+			(at 0 -2 90)
 			(layer "F.Fab")
 			(uuid "13a3d584-e9b1-41ef-9108-c44e32ae1372")
 			(effects
@@ -7456,27 +7456,27 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.4 0 90)
-			(size 1.1 1.1)
+			(at -1.65 0 90)
+			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.2272727273)
+			(roundrect_rratio 0.25)
 			(net "Net-(D1-K)")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "11bbbc98-c821-4352-bf62-04b2643c84fd")
 		)
 		(pad "2" smd roundrect
-			(at 1.4 0 90)
-			(size 1.1 1.1)
+			(at 1.65 0 90)
+			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.2272727273)
+			(roundrect_rratio 0.25)
 			(net "VIN")
 			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "bab58c12-a0dc-4ae2-8ca7-7510f8742bca")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
 			(offset
 				(xyz 0 0 0)
 			)
