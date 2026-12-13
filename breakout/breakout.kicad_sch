@@ -8524,6 +8524,16 @@
 		)
 		(uuid "39d6201f-e8bb-4db9-a880-560de4a1ca1d")
 	)
+	(label "IC1_D+"
+		(at 170.18 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3a94a912-6ebc-4d7a-9de3-b53467092fb5")
+	)
 	(label "AVCC1"
 		(at 165.1 71.12 0)
 		(effects
@@ -8724,16 +8734,6 @@
 		)
 		(uuid "88a78d32-9732-4339-bb92-8b2a62eccd67")
 	)
-	(label "USB_D+"
-		(at 163.83 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "89e445eb-3d4b-42ab-bfd1-06c2f9f8a9d9")
-	)
 	(label "PB1{slash}SCK"
 		(at 200.66 60.96 0)
 		(effects
@@ -8814,16 +8814,6 @@
 		)
 		(uuid "9f41863f-c9d9-4500-849f-c2351ac3aadf")
 	)
-	(label "USB_D-"
-		(at 166.37 125.73 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ac8ccc45-798a-4cb2-9d18-8bcd09b02df5")
-	)
 	(label "PB7"
 		(at 229.87 102.87 0)
 		(effects
@@ -8844,6 +8834,16 @@
 		)
 		(uuid "ae0a270d-e3a2-4f80-b23d-7653a2dde6d2")
 	)
+	(label "USB1_D-"
+		(at 138.43 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b01f2285-d82a-415d-a8cc-f40eff26d5b9")
+	)
 	(label "PE6"
 		(at 200.66 114.3 0)
 		(effects
@@ -8863,6 +8863,16 @@
 			(justify left bottom)
 		)
 		(uuid "b2ceac59-8f4c-4809-b675-35d39435e8c1")
+	)
+	(label "IC1_D-"
+		(at 170.18 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b5d46888-23a3-42a5-a2f6-d8cd37d361f9")
 	)
 	(label "+3V3"
 		(at 247.65 123.19 180)
@@ -8903,6 +8913,16 @@
 			(justify left bottom)
 		)
 		(uuid "bde94693-dc6d-4510-9f38-e06aa72e15b0")
+	)
+	(label "USB_D-"
+		(at 121.92 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c24cb886-c6c4-412b-9513-13044640b107")
 	)
 	(label "PB3{slash}MISO"
 		(at 200.66 66.04 0)
@@ -8963,6 +8983,16 @@
 			(justify right bottom)
 		)
 		(uuid "deb5fa98-d350-4d99-b871-9fbc798ddf23")
+	)
+	(label "USB_D+"
+		(at 121.92 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e02982c8-2099-4980-bcd6-7aaaeb7d399f")
 	)
 	(label "PF0"
 		(at 200.66 119.38 0)
@@ -9043,6 +9073,16 @@
 			(justify left bottom)
 		)
 		(uuid "f88ce3ec-a91e-4fd0-83cd-8e4f183d73f7")
+	)
+	(label "USB1_D+"
+		(at 138.43 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb0dc896-ac43-4746-b7b8-fda4a4669ce8")
 	)
 	(label "GND"
 		(at 171.45 156.21 0)
@@ -12387,7 +12427,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "Diode_SMD:D_SOD-323_HandSoldering"
 			(at 196.215 40.64 0)
 			(hide yes)
 			(show_name no)
