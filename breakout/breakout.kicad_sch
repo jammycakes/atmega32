@@ -10929,7 +10929,7 @@
 				)
 			)
 		)
-		(property "Value" "CDBUC140L-HF"
+		(property "Value" "DSS12U"
 			(at 32.0675 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10939,7 +10939,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_0603_1608Metric"
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
 			(at 31.75 31.75 0)
 			(hide yes)
 			(show_name no)
