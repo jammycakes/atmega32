@@ -10081,7 +10081,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x16_Pin"
+		(property "Value" "Conn_01x17_Pin"
 			(at 223.012 105.664 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12035,7 +12035,7 @@
 				)
 			)
 		)
-		(property "Value" "USB_C_Receptacle"
+		(property "Value" "GCT USB4105-GF-A"
 			(at 106.68 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13342,7 +13342,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "16MHz"
+		(property "Value" "ABM8-16"
 			(at 162.814 109.474 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13688,7 +13688,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x16_Pin"
+		(property "Value" "Conn_01x17_Pin"
 			(at 254.508 105.664 90)
 			(show_name no)
 			(do_not_autoplace no)
