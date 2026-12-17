@@ -10,8 +10,9 @@ $projectDirectory = $PSScriptRoot
 $versionPath = Join-Path $projectDirectory "VERSION"
 $projectFilePath = Join-Path $projectDirectory "breakout\breakout.kicad_pro"
 $schematicPath = Join-Path $projectDirectory "breakout\breakout.kicad_sch"
+$boardPath = Join-Path $projectDirectory "breakout\breakout.kicad_pcb"
 
-foreach ($path in @($versionPath, $projectFilePath, $schematicPath)) {
+foreach ($path in @($versionPath, $projectFilePath, $schematicPath, $boardPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required version file not found: '$path'."
     }
@@ -97,8 +98,48 @@ $schematicContents = [regex]::Replace(
     }
 )
 
+$boardContents = [System.IO.File]::ReadAllText($boardPath)
+$boardRevisionMatches = [regex]::Matches($boardContents, $schematicRevisionPattern)
+if ($boardRevisionMatches.Count -ne 1) {
+    throw "Expected exactly one title-block revision in '$boardPath'."
+}
+$boardContents = [regex]::Replace(
+    $boardContents,
+    $schematicRevisionPattern,
+    [System.Text.RegularExpressions.MatchEvaluator]{
+        param($match)
+        $match.Groups[1].Value + $newVersion + $match.Groups[2].Value
+    }
+)
+
+. (Join-Path $projectDirectory "kicad-cli.ps1")
+$kicadPath = Get-KiCadCliPath
+$stagingDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("kicad-sync-" + [guid]::NewGuid())
+try {
+    New-Item -ItemType Directory -Path $stagingDirectory | Out-Null
+    $stagedBoardPath = Join-Path $stagingDirectory (Split-Path $boardPath -Leaf)
+    $stagedProjectPath = Join-Path $stagingDirectory (Split-Path $projectFilePath -Leaf)
+    [System.IO.File]::WriteAllText($stagedBoardPath, $boardContents)
+    [System.IO.File]::WriteAllText($stagedProjectPath, $projectContents)
+    & $kicadPath pcb upgrade --force $stagedBoardPath | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "KiCad could not regenerate the PCB render caches (exit code $LASTEXITCODE)."
+    }
+    $boardContents = [System.IO.File]::ReadAllText($stagedBoardPath)
+    $savedRevisionMatches = [regex]::Matches($boardContents, $schematicRevisionPattern)
+    if ($savedRevisionMatches.Count -ne 1 -or $savedRevisionMatches[0].Groups[1].Value + $newVersion + $savedRevisionMatches[0].Groups[2].Value -cne $savedRevisionMatches[0].Value) {
+        throw "KiCad saved an unexpected PCB revision in '$stagedBoardPath'."
+    }
+}
+finally {
+    if (Test-Path -LiteralPath $stagingDirectory) {
+        Remove-Item -LiteralPath $stagingDirectory -Recurse -Force
+    }
+}
+
 [System.IO.File]::WriteAllText($projectFilePath, $projectContents)
 [System.IO.File]::WriteAllText($schematicPath, $schematicContents)
+[System.IO.File]::WriteAllText($boardPath, $boardContents)
 [System.IO.File]::WriteAllText($versionPath, "$newVersion$([Environment]::NewLine)")
 
-Write-Output "Synchronized project and schematic version to $newVersion."
+Write-Output "Synchronized project, schematic, and PCB version to $newVersion."

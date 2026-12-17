@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "James's ATmega32u4 breakout board")
-		(date "2026-12-12")
+		(date "2026-12-16")
 		(rev "1.0.0")
 		(comment 1 "https://jamesmckay.net/atmega32")
 	)

@@ -18,6 +18,9 @@ if (-not (Test-Path -LiteralPath $projectFilePath -PathType Leaf)) {
 if (-not (Test-Path -LiteralPath $schematicPath -PathType Leaf)) {
     throw "KiCad schematic file not found: '$schematicPath'."
 }
+if (-not (Test-Path -LiteralPath $boardPath -PathType Leaf)) {
+    throw "KiCad PCB file not found: '$boardPath'."
+}
 
 $version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
 if ([string]::IsNullOrWhiteSpace($version)) {
@@ -43,46 +46,19 @@ if ($revisionMatches.Count -ne 1 -or [string]::IsNullOrWhiteSpace($revisionMatch
 }
 $schematicRevision = $revisionMatches[0].Groups[1].Value
 
-if ($projectRevision -cne $version -or $schematicRevision -cne $version) {
-    throw "Revision mismatch: VERSION='$version', project='$projectRevision', schematic='$schematicRevision'."
+$boardContents = Get-Content -LiteralPath $boardPath -Raw
+$boardRevisionMatches = [regex]::Matches($boardContents, '(?m)^\s*\(rev\s+"([^"]*)"\)\s*$')
+if ($boardRevisionMatches.Count -ne 1 -or [string]::IsNullOrWhiteSpace($boardRevisionMatches[0].Groups[1].Value)) {
+    throw "Expected exactly one non-empty title-block revision in '$boardPath'."
+}
+$boardRevision = $boardRevisionMatches[0].Groups[1].Value
+
+if ($projectRevision -cne $version -or $schematicRevision -cne $version -or $boardRevision -cne $version) {
+    throw "Revision mismatch: VERSION='$version', project='$projectRevision', schematic='$schematicRevision', PCB='$boardRevision'."
 }
 
-# Locate KiCad CLI, preferring the highest installed version if it is not on PATH.
-$kicadCommand = Get-Command kicad-cli -ErrorAction SilentlyContinue
-$kicadPath = if ($kicadCommand) { $kicadCommand.Source } else { $null }
-
-if (-not $kicadPath) {
-    $searchRoots = @(
-        ${env:ProgramFiles},
-        ${env:ProgramFiles(x86)}
-    ) | Where-Object { $_ } | Sort-Object -Unique
-
-    $candidates = foreach ($root in $searchRoots) {
-        $installRoot = Join-Path $root "KiCad"
-        if (Test-Path -LiteralPath $installRoot) {
-            Get-ChildItem -LiteralPath $installRoot -Directory | ForEach-Object {
-                $version = $null
-                if ([version]::TryParse($_.Name, [ref]$version)) {
-                    $candidatePath = Join-Path $_.FullName "bin\kicad-cli.exe"
-                    if (Test-Path -LiteralPath $candidatePath) {
-                        [pscustomobject]@{
-                            Version = $version
-                            Path    = $candidatePath
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    $kicadPath = $candidates |
-        Sort-Object Version -Descending |
-        Select-Object -First 1 -ExpandProperty Path
-}
-
-if (-not $kicadPath) {
-    throw "KiCad command line tool not found."
-}
+. (Join-Path $projectDirectory "kicad-cli.ps1")
+$kicadPath = Get-KiCadCliPath
 
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 Get-ChildItem -LiteralPath $outputDirectory -Force | Remove-Item -Recurse -Force
@@ -168,7 +144,6 @@ Invoke-KiCad -Task "BOM export" -Arguments @(
     $schematicPath
 )
 
-$boardContents = Get-Content -LiteralPath $boardPath -Raw
 $copperLayers = [regex]::Matches(
     $boardContents,
     '(?m)^\s*\(\d+ "((?:F|B|In\d+)\.Cu)" signal\)\s*$'
