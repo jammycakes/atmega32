@@ -483,6 +483,10 @@
   "erc": {
     "erc_exclusions": [
       [
+        "lib_symbol_mismatch|1778000|927100|6432149f-e273-4544-94a2-97841b772699|00000000-0000-0000-0000-000000000000|||",
+        "Footprint was updated for clarity."
+      ],
+      [
         "lib_symbol_mismatch|1854200|939800|6432149f-e273-4544-94a2-97841b772699|00000000-0000-0000-0000-000000000000|||",
         "Footprint has been edited for improved clarity."
       ]
@@ -910,7 +914,7 @@
           "group_by": false,
           "label": "Source",
           "name": "Source",
-          "show": false
+          "show": true
         }
       ],
       "filter_string": "",
