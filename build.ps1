@@ -11,6 +11,7 @@ $bomPath = Join-Path $projectDirectory "breakout\bom.csv"
 $outputBomPath = Join-Path $outputDirectory "bom.csv"
 $bomJsonPath = Join-Path $projectDirectory "breakout\bom.json"
 $outputBomJsonPath = Join-Path $outputDirectory "bom.json"
+$svgScriptPath = Join-Path $projectDirectory "scripts\export-board-svg.py"
 
 if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
     throw "Version file not found: '$versionPath'."
@@ -23,6 +24,14 @@ if (-not (Test-Path -LiteralPath $schematicPath -PathType Leaf)) {
 }
 if (-not (Test-Path -LiteralPath $boardPath -PathType Leaf)) {
     throw "KiCad PCB file not found: '$boardPath'."
+}
+if (-not (Test-Path -LiteralPath $svgScriptPath -PathType Leaf)) {
+    throw "Board SVG export script not found: '$svgScriptPath'."
+}
+
+$python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $python) {
+    throw "Python executable not found. Python is required for board SVG export."
 }
 
 $version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
@@ -167,6 +176,17 @@ $bomJsonRows = @(
 $bomJson = ConvertTo-Json -InputObject $bomJsonRows -Depth 10
 Set-Content -LiteralPath $bomJsonPath -Value $bomJson -Encoding UTF8
 Copy-Item -LiteralPath $bomJsonPath -Destination $outputBomJsonPath -Force
+
+foreach ($side in @("front", "back")) {
+    & $python.Source $svgScriptPath $side
+    if ($LASTEXITCODE -ne 0) {
+        throw "Board SVG export for '$side' failed with exit code $LASTEXITCODE."
+    }
+    $svgPath = Join-Path $outputDirectory "board-$side.svg"
+    if (-not (Test-Path -LiteralPath $svgPath -PathType Leaf)) {
+        throw "Board SVG export for '$side' did not create '$svgPath'."
+    }
+}
 
 $copperLayers = [regex]::Matches(
     $boardContents,
