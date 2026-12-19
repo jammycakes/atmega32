@@ -12,6 +12,7 @@ $outputBomPath = Join-Path $outputDirectory "bom.csv"
 $bomJsonPath = Join-Path $projectDirectory "breakout\bom.json"
 $outputBomJsonPath = Join-Path $outputDirectory "bom.json"
 $svgScriptPath = Join-Path $projectDirectory "scripts\export-board-svg.py"
+$viewerScriptPath = Join-Path $projectDirectory "scripts\create-viewer.py"
 
 if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
     throw "Version file not found: '$versionPath'."
@@ -27,6 +28,9 @@ if (-not (Test-Path -LiteralPath $boardPath -PathType Leaf)) {
 }
 if (-not (Test-Path -LiteralPath $svgScriptPath -PathType Leaf)) {
     throw "Board SVG export script not found: '$svgScriptPath'."
+}
+if (-not (Test-Path -LiteralPath $viewerScriptPath -PathType Leaf)) {
+    throw "Viewer generation script not found: '$viewerScriptPath'."
 }
 
 $python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -186,6 +190,14 @@ foreach ($side in @("front", "back")) {
     if (-not (Test-Path -LiteralPath $svgPath -PathType Leaf)) {
         throw "Board SVG export for '$side' did not create '$svgPath'."
     }
+}
+
+& $python.Source $viewerScriptPath
+if ($LASTEXITCODE -ne 0) {
+    throw "Viewer generation failed with exit code $LASTEXITCODE."
+}
+if (-not (Test-Path -LiteralPath (Join-Path $outputDirectory "viewer.html") -PathType Leaf)) {
+    throw "Viewer generation did not create '$outputDirectory\viewer.html'."
 }
 
 $copperLayers = [regex]::Matches(

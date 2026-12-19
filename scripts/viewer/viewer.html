@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breakout board BOM</title>
+  <script type="text/plain" id="font-license">
+@@FONT_LICENSE@@
+  </script>
+  <style>
+    @font-face { font-family: "PT Sans"; src: url(data:font/ttf;base64,@@FONT_REGULAR@@) format("truetype"); font-weight: 400; }
+    @font-face { font-family: "PT Sans"; src: url(data:font/ttf;base64,@@FONT_BOLD@@) format("truetype"); font-weight: 700; }
+    :root { color-scheme: light; font-family: "PT Sans", sans-serif; color: #17243b; background: #f3f6fa; }
+    body { margin: 0; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100dvh; }
+    .bom-pane { min-width: 0; overflow: auto; padding: 1.5rem; box-sizing: border-box; }
+    .board-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 1.5rem; gap: 1rem; box-sizing: border-box; background: #e8eef6; }
+    figure { display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-height: 0; margin: 0; }
+    figcaption { font-weight: 700; margin-bottom: .5rem; }
+    .board { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 0; flex: 1 1 0; }
+    .board > svg { display: block; width: 100%; height: 100%; }
+    h1 { margin: 0 0 .4rem; }
+    #status { min-height: 1.5em; }
+    #status.error { color: #a32020; }
+    .table-container { overflow-x: auto; border: 1px solid #d1d9e3; border-radius: .5rem; background: white; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: .7rem .8rem; border-bottom: 1px solid #e3e8ef; vertical-align: top; }
+    th { background: #e8eef6; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover, tbody tr:focus-within { background: #dceafa; }
+    td.check, th.check { text-align: center; }
+    input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: #245ba6; cursor: pointer; }
+    td.references, td.footprint { overflow-wrap: anywhere; }
+    a { color: #124e9c; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="bom-pane" aria-labelledby="bom-heading">
+      <h1 id="bom-heading">Breakout board BOM</h1>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="table-container">
+        <table>
+          <thead><tr>
+            <th scope="col" class="check">Sourced</th>
+            <th scope="col" class="check">Placed</th>
+            <th scope="col">Reference</th>
+            <th scope="col">Value</th>
+            <th scope="col">Footprint</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Source</th>
+          </tr></thead>
+          <tbody id="bom-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <aside class="board-pane" aria-label="Board images">
+      <figure><figcaption>Front</figcaption><div id="front-board" class="board">@@FRONT@@</div></figure>
+      <figure><figcaption>Back</figcaption><div id="back-board" class="board">@@BACK@@</div></figure>
+    </aside>
+  </main>
+  <script id="bom-data" type="application/json">@@BOM@@</script>
+  <script>
+    "use strict";
+    const storageKey = "atmega32-bom-progress-v1";
+    const status = document.getElementById("status");
+    const rows = document.getElementById("bom-rows");
+    const footprints = [...document.querySelectorAll(".board .footprint[data-reference]")];
+    let progress = {};
+    let storageAvailable = true;
+
+    function showStatus(message, isError = false) {
+      status.textContent = message;
+      status.classList.toggle("error", isError);
+    }
+
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Saved progress has an invalid format.");
+        }
+        progress = parsed;
+      }
+    } catch (error) {
+      storageAvailable = false;
+      showStatus(`Saved progress could not be loaded: ${error.message}. Check browser storage settings.`, true);
+    }
+
+    function highlight(references) {
+      const selected = new Set(references);
+      for (const footprint of footprints) {
+        footprint.classList.toggle("highlight", selected.has(footprint.dataset.reference));
+      }
+    }
+
+    function addTextCell(row, value, className = "") {
+      const cell = row.insertCell();
+      cell.className = className;
+      cell.textContent = value == null ? "" : String(value);
+    }
+
+    function addCheckbox(row, references, field, label) {
+      const cell = row.insertCell();
+      cell.className = "check";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.setAttribute("aria-label", `${label}: ${references.join(", ")}`);
+      checkbox.disabled = !storageAvailable;
+      function refresh() {
+        const count = references.filter(reference => progress[reference]?.[field] === true).length;
+        checkbox.checked = count === references.length;
+        checkbox.indeterminate = count > 0 && count < references.length;
+      }
+      refresh();
+      checkbox.addEventListener("change", () => {
+        const next = { ...progress };
+        for (const reference of references) {
+          next[reference] = { ...next[reference], [field]: checkbox.checked };
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(next));
+          progress = next;
+          showStatus("Progress saved in this browser.");
+        } catch (error) {
+          refresh();
+          showStatus(`Progress could not be saved: ${error.message}`, true);
+          return;
+        }
+        refresh();
+      });
+      cell.appendChild(checkbox);
+    }
+
+    function renderBom(data) {
+      if (!Array.isArray(data)) throw new Error("The BOM must be a JSON array.");
+      const fragment = document.createDocumentFragment();
+      const seen = new Set();
+      data.forEach((item, index) => {
+        if (!item || typeof item !== "object" || Array.isArray(item) ||
+            typeof item.Reference !== "string" || !item.Reference.trim()) {
+          throw new Error(`BOM row ${index + 1} has no reference designators.`);
+        }
+        const references = item.Reference.split(",").map(reference => reference.trim());
+        for (const reference of references) {
+          if (!reference || seen.has(reference)) {
+            throw new Error(`BOM row ${index + 1} has an empty or duplicate reference.`);
+          }
+          seen.add(reference);
+        }
+        const row = document.createElement("tr");
+        row.addEventListener("mouseenter", () => highlight(references));
+        row.addEventListener("mouseleave", () => {
+          if (!row.contains(document.activeElement)) highlight([]);
+        });
+        row.addEventListener("focusin", () => highlight(references));
+        row.addEventListener("focusout", event => {
+          if (!row.contains(event.relatedTarget) && !row.matches(":hover")) highlight([]);
+        });
+        addCheckbox(row, references, "sourced", "Sourced");
+        addCheckbox(row, references, "placed", "Placed");
+        addTextCell(row, item.Reference, "references");
+        addTextCell(row, item.Value);
+        const footprint = item.Footprint == null ? "" : String(item.Footprint);
+        addTextCell(row, footprint.slice(footprint.indexOf(":") + 1), "footprint");
+        addTextCell(row, item.Qty);
+        const source = row.insertCell();
+        if (item.Source) {
+          let url;
+          try { url = new URL(item.Source); }
+          catch { throw new Error(`BOM row ${index + 1} has an invalid source URL.`); }
+          if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error(`BOM row ${index + 1} has an unsupported source URL.`);
+          }
+          const link = document.createElement("a");
+          link.href = url.href;
+          link.textContent = url.hostname;
+          source.appendChild(link);
+        }
+        fragment.appendChild(row);
+      });
+      rows.replaceChildren(fragment);
+      if (storageAvailable) showStatus(`Loaded ${data.length} BOM rows. Progress is saved in this browser.`);
+    }
+
+    try { renderBom(JSON.parse(document.getElementById("bom-data").textContent)); }
+    catch (error) { showStatus(`Could not load BOM data: ${error.message}`, true); }
+  </script>
+</body>
+</html>

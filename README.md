@@ -21,3 +21,14 @@ Synchronization requires KiCad's command-line tools and resaves the PCB using
 KiCad to regenerate cached text polygons, including text containing revision
 variables. Install the fonts used by the board before syncing; KiCad may
 substitute missing fonts when regenerating text.
+
+Run `.\build.ps1` to generate the BOM, board SVGs, manufacturing files and
+`output\viewer.html`. The build requires Python and KiCad's command-line tools.
+The viewer is self-contained and can be opened directly from disk. Hover over a
+BOM row or focus its controls to highlight components on the board images;
+sourced and placed progress is saved in browser local storage.
+
+To rebuild just the viewer after generating the BOM and board SVGs, run
+`python .\scripts\create-viewer.py`. The viewer embeds PT Sans from Google
+Fonts under the SIL Open Font License; the license is included in the viewer
+and in `scripts\viewer\OFL.txt`.
