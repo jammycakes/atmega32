@@ -7,7 +7,8 @@ $schematicPath = Join-Path $projectDirectory "breakout\breakout.kicad_sch"
 $boardPath = Join-Path $projectDirectory "breakout\breakout.kicad_pcb"
 $outputDirectory = Join-Path $projectDirectory "output"
 $gerberDirectory = Join-Path $outputDirectory "gerbers\jlcpcb"
-$bomPath = Join-Path $projectDirectory "bom.csv"
+$bomPath = Join-Path $projectDirectory "breakout\bom.csv"
+$outputBomPath = Join-Path $outputDirectory "bom.csv"
 
 if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
     throw "Version file not found: '$versionPath'."
@@ -141,8 +142,13 @@ if ($ercExitCode -ne 0 -or $drcExitCode -ne 0) {
 Invoke-KiCad -Task "BOM export" -Arguments @(
     "sch", "export", "bom",
     "--output", $bomPath,
+    "--fields", "Reference,QUANTITY,Value,DNP,EXCLUDE_FROM_BOM,EXCLUDE_FROM_BOARD,EXCLUDE_FROM_SIM,`${EXCLUDE_FROM_POS_FILES},Footprint,Datasheet,Source",
+    "--labels", "Reference,Qty,Value,DNP,Exclude from BOM,Exclude from Board,Exclude from Simulation,Exclude from Position Files,Footprint,Datasheet,Source",
+    "--group-by", "Value,DNP,EXCLUDE_FROM_BOM,EXCLUDE_FROM_BOARD,EXCLUDE_FROM_SIM,`${EXCLUDE_FROM_POS_FILES},Footprint,Datasheet,Source",
+    "--ref-range-delimiter=",
     $schematicPath
 )
+Copy-Item -LiteralPath $bomPath -Destination $outputBomPath -Force
 
 $copperLayers = [regex]::Matches(
     $boardContents,
