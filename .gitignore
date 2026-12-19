@@ -4,6 +4,7 @@
 .vscode/launch.json
 .vscode/ipch
 .vscode/settings.json
+.obsidian
 
 # KiCad local files
 /breakout/*.kicad_prl
