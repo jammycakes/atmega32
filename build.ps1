@@ -9,6 +9,8 @@ $outputDirectory = Join-Path $projectDirectory "output"
 $gerberDirectory = Join-Path $outputDirectory "gerbers\jlcpcb"
 $bomPath = Join-Path $projectDirectory "breakout\bom.csv"
 $outputBomPath = Join-Path $outputDirectory "bom.csv"
+$bomJsonPath = Join-Path $projectDirectory "breakout\bom.json"
+$outputBomJsonPath = Join-Path $outputDirectory "bom.json"
 
 if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
     throw "Version file not found: '$versionPath'."
@@ -149,6 +151,22 @@ Invoke-KiCad -Task "BOM export" -Arguments @(
     $schematicPath
 )
 Copy-Item -LiteralPath $bomPath -Destination $outputBomPath -Force
+
+$bomRows = Import-Csv -LiteralPath $bomPath
+$bomJsonRows = @(
+    foreach ($row in $bomRows) {
+        $jsonRow = [ordered]@{}
+        foreach ($field in $row.PSObject.Properties) {
+            if (-not [string]::IsNullOrEmpty($field.Value)) {
+                $jsonRow[$field.Name] = $field.Value
+            }
+        }
+        $jsonRow
+    }
+)
+$bomJson = ConvertTo-Json -InputObject $bomJsonRows -Depth 10
+Set-Content -LiteralPath $bomJsonPath -Value $bomJson -Encoding UTF8
+Copy-Item -LiteralPath $bomJsonPath -Destination $outputBomJsonPath -Force
 
 $copperLayers = [regex]::Matches(
     $boardContents,
