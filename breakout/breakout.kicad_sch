@@ -10555,6 +10555,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 66.04 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b6c231b3-5363-44d0-92b6-d2a3841cea20")
 		)
@@ -10669,6 +10680,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "C0805C475K4RACTU"
+			(at 41.91 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "04df548b-b414-468e-a38d-e8edacd68278")
 		)
@@ -10773,6 +10795,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 81.28 146.05 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 81.28 146.05 90)
 			(hide yes)
 			(show_name no)
@@ -10964,6 +10997,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/tdk/MLZ1608M100WT000/2465148"
+			(at 156.21 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "MLZ1608M100WT000"
 			(at 156.21 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11242,6 +11286,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 156.21 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "47d3026b-5c3f-44e2-9d20-683ff34374d9")
 		)
@@ -11425,6 +11480,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/tdk/MLZ1608M100WT000/2465148"
+			(at 148.59 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "MLZ1608M100WT000"
 			(at 148.59 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11626,6 +11692,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 74.93 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ff9883c-9126-4736-bd2a-4a7e69027e47")
 		)
@@ -11730,6 +11807,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 119.38 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 119.38 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -11919,6 +12007,17 @@
 			)
 		)
 		(property "Source" "https://www.amazon.co.uk/dp/B07CC4V9ZY"
+			(at 226.06 120.65 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 226.06 120.65 90)
 			(hide yes)
 			(show_name no)
@@ -12165,6 +12264,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 180.34 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f756e52c-7d44-43cd-8c78-1593101755db")
 		)
@@ -12269,6 +12379,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 128.27 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 128.27 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12393,6 +12514,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 148.59 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ea2c282f-3ec5-49ed-834e-6dee8c447755")
 		)
@@ -12497,6 +12629,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 81.28 151.13 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 81.28 151.13 90)
 			(hide yes)
 			(show_name no)
@@ -12621,6 +12764,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "0603L050YR"
+			(at 55.88 133.35 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d1ffcafc-d1a3-4238-b0da-326d512eaf4d")
 		)
@@ -12725,6 +12879,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 173.99 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 173.99 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -12849,6 +13014,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 191.77 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1dde34d6-6fab-4137-a0c1-cd1942fe218c")
 		)
@@ -12952,6 +13128,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/smc-diode-solutions/DSS12U/8341857"
+			(at 33.02 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "DSS12U"
 			(at 33.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -13076,6 +13263,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 52.07 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "72315ce6-b887-45ee-88ce-c470f261bf6a")
 		)
@@ -13180,6 +13378,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 165.1 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 165.1 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13296,6 +13505,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/microchip-technology/ATMEGA32U4-AU/1914602"
+			(at 191.77 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "ATMEGA32U4-AU"
 			(at 191.77 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13536,6 +13756,17 @@
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652676"
 			(at 44.45 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "MCP1700T-3302E-TT"
+			(at 43.18 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13820,6 +14051,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "USBLC6-2SC6"
+			(at 62.23 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "7d201429-3cc7-427d-a686-c6d969f0b482")
 		)
@@ -13946,6 +14188,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "GRM31CR71E106KA12L"
+			(at 110.49 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d8179f4f-0555-479b-82f8-47932ed1cdd7")
 		)
@@ -14051,6 +14304,17 @@
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
 			(at 35.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
+			(at 34.29 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14253,6 +14517,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "C0805C475K4RACTU"
+			(at 59.69 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "817fe01e-79d6-45c7-a073-f01d64cacd8b")
 		)
@@ -14445,6 +14720,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "USB4105-GF-A"
+			(at 35.56 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "B4"
 			(uuid "92cd52f3-0c44-48d6-b112-147c1f7c82a8")
 		)
@@ -14593,6 +14879,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/texas-instruments/TPS2116DRLR/15205127"
+			(at 97.79 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "TPS2116DRLR"
 			(at 97.79 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -14757,6 +15054,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "1N4148WS"
+			(at 207.01 48.26 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4eef0f0a-1fe0-4e79-9190-69c28a803d3f")
 		)
@@ -14861,6 +15169,17 @@
 			)
 		)
 		(property "Source" "https://www.amazon.co.uk/dp/B0BVHG7H5T?th=1"
+			(at 66.04 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 66.04 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -14996,6 +15315,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 124.46 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "3892145f-aa9a-4da2-a1f4-1d503c85b32b")
 		)
@@ -15100,6 +15430,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 199.39 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 199.39 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -15224,6 +15565,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 156.21 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "777a510c-26c8-4c67-93f2-4240a59da014")
 		)
@@ -15328,6 +15680,17 @@
 			)
 		)
 		(property "Source" "https://www.amazon.co.uk/dp/B0BVHG7H5T?th=1"
+			(at 71.12 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 71.12 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -15607,6 +15970,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 222.25 41.91 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "7ee310a4-09b3-472b-a7da-7a5b1f3bed29")
 		)
@@ -15733,6 +16107,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 86.36 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d489ff94-de3e-47ae-9ea0-eaffa93a363f")
 		)
@@ -15838,6 +16223,17 @@
 			)
 		)
 		(property "Source" "https://www.digikey.co.uk/en/products/detail/abracon-llc/ABM8-16-000MHZ-B2-T/675329"
+			(at 167.64 109.22 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "ABM8-16-000MHZ-B2-T"
 			(at 167.64 109.22 90)
 			(hide yes)
 			(show_name no)
@@ -16043,6 +16439,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "TL3305AF160QG"
+			(at 229.87 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c10e01c4-e282-4df7-ad52-a2493aa863ce")
 		)
@@ -16157,6 +16564,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" ""
+			(at 156.21 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aff376fc-f298-4591-85e8-2d025422b581")
 		)
@@ -16260,6 +16678,17 @@
 			)
 		)
 		(property "Source" "https://www.amazon.co.uk/dp/B07CC4V9ZY"
+			(at 260.35 120.65 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 260.35 120.65 90)
 			(hide yes)
 			(show_name no)
@@ -16428,6 +16857,17 @@
 				)
 			)
 		)
+		(property "Manufacturer Part Number" "MCP1703A-5002E-DB"
+			(at 50.8 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "05c1d1f6-4156-4b5a-bc63-c6db92eaeda7")
 		)
@@ -16535,6 +16975,17 @@
 			)
 		)
 		(property "Source" "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
+			(at 165.1 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" ""
 			(at 165.1 60.96 0)
 			(hide yes)
 			(show_name no)
