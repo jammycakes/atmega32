@@ -3,7 +3,6 @@
         "Reference":  "C1,C2,C3,C4,C5,C7",
         "Qty":  "6",
         "Value":  "100nF",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Capacitor_SMD:C_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -11,7 +10,6 @@
         "Reference":  "C6,C12,C14,C15",
         "Qty":  "4",
         "Value":  "1uF",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Capacitor_SMD:C_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -19,7 +17,6 @@
         "Reference":  "C8,C9",
         "Qty":  "2",
         "Value":  "15pF",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Capacitor_SMD:C_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -27,7 +24,6 @@
         "Reference":  "C10,C11",
         "Qty":  "2",
         "Value":  "4u7",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Capacitor_SMD:C_0805_2012Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/kemet/C0805C475K4RACTU/3317621"
     },
@@ -35,7 +31,6 @@
         "Reference":  "C13",
         "Qty":  "1",
         "Value":  "10uF",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Capacitor_SMD:C_1206_3216Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/murata-electronics/GRM31CR71E106KA12L/2345330"
     },
@@ -43,7 +38,6 @@
         "Reference":  "D1",
         "Qty":  "1",
         "Value":  "DSS12U",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Diode_SMD:D_SOD-123",
         "Source":  "https://www.digikey.co.uk/en/products/detail/smc-diode-solutions/DSS12U/8341857"
     },
@@ -51,7 +45,6 @@
         "Reference":  "D2",
         "Qty":  "1",
         "Value":  "1N4148WS",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Diode_SMD:D_SOD-323_HandSoldering",
         "Datasheet":  "https://www.vishay.com/docs/85751/1n4148ws.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/anbon-semiconductor-int-l-limited/1N4148WS/17284365"
@@ -60,7 +53,6 @@
         "Reference":  "F1",
         "Qty":  "1",
         "Value":  "0603L050YR",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Fuse:Fuse_0603_1608Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/littelfuse-inc/0603L050YR/2764996"
     },
@@ -68,7 +60,6 @@
         "Reference":  "IC1",
         "Qty":  "1",
         "Value":  "ATmega32U4-A",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Package_QFP:TQFP-44_10x10mm_P0.8mm",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/ATMEGA32U4-AU/1914602"
@@ -77,7 +68,6 @@
         "Reference":  "IC2",
         "Qty":  "1",
         "Value":  "MCP1703A-5002E/DB",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/20005122B.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/MCP1703A-5002E-DB/3131449"
@@ -86,7 +76,6 @@
         "Reference":  "IC3",
         "Qty":  "1",
         "Value":  "TPS2116DRL",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Package_TO_SOT_SMD:SOT-583-8",
         "Datasheet":  "https://www.ti.com/lit/ds/symlink/tps2116.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/texas-instruments/TPS2116DRLR/15205127"
@@ -95,7 +84,6 @@
         "Reference":  "IC4",
         "Qty":  "1",
         "Value":  "MCP1700T-3302E/TT",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Package_TO_SOT_SMD:SOT-23",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652676"
@@ -104,7 +92,6 @@
         "Reference":  "IC5",
         "Qty":  "1",
         "Value":  "USBLC6-2SC6",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Package_TO_SOT_SMD:SOT-23-6",
         "Datasheet":  "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
         "Source":  "https://www.digikey.co.uk/en/products/detail/stmicroelectronics/USBLC6-2SC6/1040559"
@@ -113,7 +100,6 @@
         "Reference":  "J2",
         "Qty":  "1",
         "Value":  "GCT USB4105-GF-A",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
         "Datasheet":  "https://www.usb.org/sites/default/files/documents/usb_type-c.zip",
         "Source":  "https://www.digikey.co.uk/en/products/detail/gct/USB4105-GF-A/11198441"
@@ -122,7 +108,6 @@
         "Reference":  "J3,J4",
         "Qty":  "2",
         "Value":  "Conn_01x17_Pin",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Connector_PinHeader_2.54mm:PinHeader_1x17_P2.54mm_Vertical",
         "Source":  "https://www.amazon.co.uk/dp/B07CC4V9ZY"
     },
@@ -130,7 +115,6 @@
         "Reference":  "L1,L2",
         "Qty":  "2",
         "Value":  "10uH",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Inductor_SMD:L_0603_1608Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/tdk/MLZ1608M100WT000/2465148"
     },
@@ -138,7 +122,6 @@
         "Reference":  "LED1",
         "Qty":  "1",
         "Value":  "USB PWR",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "LED_SMD:LED_0603_1608Metric",
         "Source":  "https://www.amazon.co.uk/dp/B0H4QF4J2R"
     },
@@ -146,7 +129,6 @@
         "Reference":  "R1,R8",
         "Qty":  "2",
         "Value":  "10k",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -154,7 +136,6 @@
         "Reference":  "R2,R3",
         "Qty":  "2",
         "Value":  "22R",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -162,7 +143,6 @@
         "Reference":  "R4,R5",
         "Qty":  "2",
         "Value":  "5K1 1%",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://www.amazon.co.uk/dp/B0BVHG7H5T?th=1"
     },
@@ -170,7 +150,6 @@
         "Reference":  "R6",
         "Qty":  "1",
         "Value":  "33k 1%",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://www.amazon.co.uk/dp/B0BVHG7H5T?th=1"
     },
@@ -178,7 +157,6 @@
         "Reference":  "R7",
         "Qty":  "1",
         "Value":  "10k 1%",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://www.amazon.co.uk/dp/B0BVHG7H5T?th=1"
     },
@@ -186,7 +164,6 @@
         "Reference":  "R9",
         "Qty":  "1",
         "Value":  "1k0",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Resistor_SMD:R_0603_1608Metric",
         "Source":  "https://shop.pimoroni.com/products/smt-smd-0805-resistor-and-capacitor-book?variant=27663754823"
     },
@@ -194,7 +171,6 @@
         "Reference":  "SW1",
         "Qty":  "1",
         "Value":  "TL3305AF160QG",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Button_Switch_SMD:SW_SPST_TL3305A",
         "Source":  "https://www.digikey.co.uk/en/products/detail/e-switch/TL3305AF160QG/5816181"
     },
@@ -202,7 +178,6 @@
         "Reference":  "Y1",
         "Qty":  "1",
         "Value":  "ABM8-16",
-        "Exclude from Position Files":  "${EXCLUDE_FROM_POS_FILES}",
         "Footprint":  "Crystal:Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm",
         "Source":  "https://www.digikey.co.uk/en/products/detail/abracon-llc/ABM8-16-000MHZ-B2-T/675329"
     }
