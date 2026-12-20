@@ -24,32 +24,32 @@
         "Reference":  "C10,C11",
         "Qty":  "2",
         "Value":  "4u7",
-        "Footprint":  "Capacitor_SMD:C_0805_2012Metric",
         "Manufacturer Part Number":  "C0805C475K4RACTU",
+        "Footprint":  "Capacitor_SMD:C_0805_2012Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/kemet/C0805C475K4RACTU/3317621"
     },
     {
         "Reference":  "C13",
         "Qty":  "1",
         "Value":  "10uF",
-        "Footprint":  "Capacitor_SMD:C_1206_3216Metric",
         "Manufacturer Part Number":  "GRM31CR71E106KA12L",
+        "Footprint":  "Capacitor_SMD:C_1206_3216Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/murata-electronics/GRM31CR71E106KA12L/2345330"
     },
     {
         "Reference":  "D1",
         "Qty":  "1",
         "Value":  "DSS12U",
-        "Footprint":  "Diode_SMD:D_SOD-123",
         "Manufacturer Part Number":  "DSS12U",
+        "Footprint":  "Diode_SMD:D_SOD-123",
         "Source":  "https://www.digikey.co.uk/en/products/detail/smc-diode-solutions/DSS12U/8341857"
     },
     {
         "Reference":  "D2",
         "Qty":  "1",
         "Value":  "1N4148WS",
-        "Footprint":  "Diode_SMD:D_SOD-323_HandSoldering",
         "Manufacturer Part Number":  "1N4148WS",
+        "Footprint":  "Diode_SMD:D_SOD-323_HandSoldering",
         "Source":  "https://www.digikey.co.uk/en/products/detail/anbon-semiconductor-int-l-limited/1N4148WS/17284365",
         "Datasheet":  "https://www.vishay.com/docs/85751/1n4148ws.pdf"
     },
@@ -57,16 +57,16 @@
         "Reference":  "F1",
         "Qty":  "1",
         "Value":  "0603L050YR",
-        "Footprint":  "Fuse:Fuse_0603_1608Metric",
         "Manufacturer Part Number":  "0603L050YR",
+        "Footprint":  "Fuse:Fuse_0603_1608Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/littelfuse-inc/0603L050YR/2764996"
     },
     {
         "Reference":  "IC1",
         "Qty":  "1",
         "Value":  "ATmega32U4-A",
-        "Footprint":  "Package_QFP:TQFP-44_10x10mm_P0.8mm",
         "Manufacturer Part Number":  "ATMEGA32U4-AU",
+        "Footprint":  "Package_QFP:TQFP-44_10x10mm_P0.8mm",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/ATMEGA32U4-AU/1914602",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf"
     },
@@ -74,8 +74,8 @@
         "Reference":  "IC2",
         "Qty":  "1",
         "Value":  "MCP1703A-5002E/DB",
-        "Footprint":  "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
         "Manufacturer Part Number":  "MCP1703A-5002E-DB",
+        "Footprint":  "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/MCP1703A-5002E-DB/3131449",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/20005122B.pdf"
     },
@@ -83,8 +83,8 @@
         "Reference":  "IC3",
         "Qty":  "1",
         "Value":  "TPS2116DRL",
-        "Footprint":  "Package_TO_SOT_SMD:SOT-583-8",
         "Manufacturer Part Number":  "TPS2116DRLR",
+        "Footprint":  "Package_TO_SOT_SMD:SOT-583-8",
         "Source":  "https://www.digikey.co.uk/en/products/detail/texas-instruments/TPS2116DRLR/15205127",
         "Datasheet":  "https://www.ti.com/lit/ds/symlink/tps2116.pdf"
     },
@@ -92,8 +92,8 @@
         "Reference":  "IC4",
         "Qty":  "1",
         "Value":  "MCP1700T-3302E/TT",
-        "Footprint":  "Package_TO_SOT_SMD:SOT-23",
         "Manufacturer Part Number":  "MCP1700T-3302E-TT",
+        "Footprint":  "Package_TO_SOT_SMD:SOT-23",
         "Source":  "https://www.digikey.co.uk/en/products/detail/microchip-technology/MCP1700T-3302E-TT/652676",
         "Datasheet":  "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
     },
@@ -101,8 +101,8 @@
         "Reference":  "IC5",
         "Qty":  "1",
         "Value":  "USBLC6-2SC6",
-        "Footprint":  "Package_TO_SOT_SMD:SOT-23-6",
         "Manufacturer Part Number":  "USBLC6-2SC6",
+        "Footprint":  "Package_TO_SOT_SMD:SOT-23-6",
         "Source":  "https://www.digikey.co.uk/en/products/detail/stmicroelectronics/USBLC6-2SC6/1040559",
         "Datasheet":  "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
     },
@@ -110,8 +110,8 @@
         "Reference":  "J2",
         "Qty":  "1",
         "Value":  "GCT USB4105-GF-A",
-        "Footprint":  "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
         "Manufacturer Part Number":  "USB4105-GF-A",
+        "Footprint":  "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
         "Source":  "https://www.digikey.co.uk/en/products/detail/gct/USB4105-GF-A/11198441",
         "Datasheet":  "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
     },
@@ -126,8 +126,8 @@
         "Reference":  "L1,L2",
         "Qty":  "2",
         "Value":  "10uH",
-        "Footprint":  "Inductor_SMD:L_0603_1608Metric",
         "Manufacturer Part Number":  "MLZ1608M100WT000",
+        "Footprint":  "Inductor_SMD:L_0603_1608Metric",
         "Source":  "https://www.digikey.co.uk/en/products/detail/tdk/MLZ1608M100WT000/2465148"
     },
     {
@@ -183,16 +183,16 @@
         "Reference":  "SW1",
         "Qty":  "1",
         "Value":  "TL3305AF160QG",
-        "Footprint":  "Button_Switch_SMD:SW_SPST_TL3305A",
         "Manufacturer Part Number":  "TL3305AF160QG",
+        "Footprint":  "Button_Switch_SMD:SW_SPST_TL3305A",
         "Source":  "https://www.digikey.co.uk/en/products/detail/e-switch/TL3305AF160QG/5816181"
     },
     {
         "Reference":  "Y1",
         "Qty":  "1",
         "Value":  "ABM8-16",
-        "Footprint":  "Crystal:Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm",
         "Manufacturer Part Number":  "ABM8-16-000MHZ-B2-T",
+        "Footprint":  "Crystal:Crystal_SMD_Abracon_ABM8G-4Pin_3.2x2.5mm",
         "Source":  "https://www.digikey.co.uk/en/products/detail/abracon-llc/ABM8-16-000MHZ-B2-T/675329"
     }
 ]

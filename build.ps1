@@ -144,9 +144,9 @@ if ($ercExitCode -ne 0 -or $drcExitCode -ne 0) {
 Invoke-KiCad -Task "BOM export" -Arguments @(
     "sch", "export", "bom",
     "--output", $bomPath,
-    "--fields", "Reference,QUANTITY,Value,Footprint,Manufacturer Part Number,Source,Datasheet",
-    "--labels", "Reference,Qty,Value,Footprint,Manufacturer Part Number,Source,Datasheet",
-    "--group-by", "Value,Footprint,Datasheet,Source",
+    "--fields", "Reference,QUANTITY,Value,Manufacturer Part Number,Footprint,Source,Datasheet",
+    "--labels", "Reference,Qty,Value,Manufacturer Part Number,Footprint,Source,Datasheet",
+    "--group-by", "Value,Manufacturer Part Number,Footprint,Source,Datasheet",
     "--ref-range-delimiter=",
     $schematicPath
 )
