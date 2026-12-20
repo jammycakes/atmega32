@@ -973,7 +973,7 @@
         "uuid": "3be190bd-05f9-48d8-bc55-b258c143ee0c"
       }
     ],
-    "used_designators": "U1-2,#PWR1-10,L1-2,C1-15,Y1,#FLG1-6,R1-9,J1-6,F1-2,RV1-3,SW1-2,D1-4,IC4,LED1",
+    "used_designators": "U1-2,#PWR1-10,L1-2,C1-15,Y1,#FLG1-7,R1-9,J1-6,F1-2,RV1-3,SW1-2,D1-4,IC4,LED1",
     "variants": []
   },
   "sheets": [
